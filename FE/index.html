@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Risk Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Supplier Risk Analyzer</h1>
+      <p class="subtitle">Upload an Excel file to calculate and visualize supplier risk scores</p>
+    </header>
+
+    <section class="upload-section">
+      <label for="file-input" class="upload-btn">Choose Excel File</label>
+      <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+      <span id="file-name" class="file-name"></span>
+      <button id="analyze-btn" class="analyze-btn" disabled>Analyze</button>
+    </section>
+
+    <div id="error" class="error" hidden></div>
+
+    <section id="results" class="results" hidden>
+      <h2>Risk Rankings</h2>
+      <p class="legend">Red: &gt;60 &nbsp;|&nbsp; Amber: 30–60 &nbsp;|&nbsp; Green: &lt;30</p>
+      <div class="table-wrapper">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Supplier Name</th>
+              <th>On Time Delivery %</th>
+              <th>Defect Rate %</th>
+              <th>Lead Time Days</th>
+              <th>Risk Score</th>
+              <th>Risk Level</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h2>Risk Score Chart</h2>
+      <div class="chart-wrapper">
+        <canvas id="risk-chart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
