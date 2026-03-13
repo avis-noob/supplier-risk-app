@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RCCP Analyzer • SCi Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">SCi Platform</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools" class="active">Tools</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Home</a>
+
+    <header class="page-header">
+      <div class="page-header-main">
+        <h1>Rough Cut Capacity Planning Analyzer</h1>
+        <p class="subtitle">Live RCCP dashboard showing utilization and capacity risk by resource.</p>
+      </div>
+      <div class="page-header-actions">
+        <button id="rccp-update-btn" class="pill-btn">Update Data</button>
+        <input type="file" id="rccp-file-input" accept=".xlsx,.xls" hidden>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="helper">
+        Dashboard powered by Supabase. Auto-refreshes on page load. Use <strong>Update Data</strong> to run a one-off Excel analysis.
+      </div>
+      <div id="rccp-loading" class="loading">
+        <div class="loading-spinner"></div>
+        <span>Loading latest RCCP data...</span>
+      </div>
+      <div id="rccp-error" class="error" hidden></div>
+    </section>
+
+    <section id="rccp-results" class="results" hidden>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">Total resources</div>
+          <div class="summary-value" id="sum-total">0</div>
+        </div>
+        <div class="summary-card danger">
+          <div class="summary-label">Over-capacity</div>
+          <div class="summary-value" id="sum-over">0</div>
+        </div>
+        <div class="summary-card warn">
+          <div class="summary-label">At-risk</div>
+          <div class="summary-value" id="sum-risk">0</div>
+        </div>
+        <div class="summary-card ok">
+          <div class="summary-label">Healthy</div>
+          <div class="summary-value" id="sum-healthy">0</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Capacity Results</h2>
+        <p class="legend">Red: &gt;90% &nbsp;|&nbsp; Amber: 70–90% &nbsp;|&nbsp; Green: &lt;70%</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="rccp-table">
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Available Hours</th>
+              <th>Required Hours</th>
+              <th>Utilization %</th>
+              <th>Status</th>
+              <th>Period</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h2>Utilization by Resource</h2>
+        <p class="legend">Horizontal bar chart of utilization %</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="rccp-chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="rccp.js"></script>
+</body>
+</html>
+

@@ -1,39 +1,60 @@
-const API_URL = "http://localhost:8000/api/analyze";
+const SUPPLIERS_API_URL = "http://localhost:8000/api/suppliers";
+const SUPPLIERS_UPLOAD_URL = "http://localhost:8000/api/suppliers/upload";
 
 const fileInput = document.getElementById("file-input");
-const fileName = document.getElementById("file-name");
-const analyzeBtn = document.getElementById("analyze-btn");
+const updateBtn = document.getElementById("update-btn");
 const errorEl = document.getElementById("error");
+const loadingEl = document.getElementById("loading");
 const resultsSection = document.getElementById("results");
 const resultsTable = document.getElementById("results-table").querySelector("tbody");
 
 let riskChart = null;
 
-fileInput.addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (file) {
-    fileName.textContent = file.name;
-    analyzeBtn.disabled = false;
-  } else {
-    fileName.textContent = "";
-    analyzeBtn.disabled = true;
-  }
-  hideError();
+document.addEventListener("DOMContentLoaded", () => {
+  fetchSuppliers();
 });
 
-analyzeBtn.addEventListener("click", async () => {
-  const file = fileInput.files[0];
-  if (!file) return;
+if (updateBtn && fileInput) {
+  updateBtn.addEventListener("click", () => {
+    fileInput.click();
+  });
 
+  fileInput.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    await runFileAnalysis(file);
+  });
+}
+
+async function fetchSuppliers() {
   hideError();
-  analyzeBtn.disabled = true;
-  analyzeBtn.textContent = "Analyzing...";
+  showLoading(true);
+  try {
+    const res = await fetch(SUPPLIERS_API_URL);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || "Failed to load suppliers");
+    }
+    const data = await res.json();
+    const suppliers = data.suppliers || [];
+    renderTable(suppliers);
+    renderChart(suppliers);
+    resultsSection.hidden = false;
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    showLoading(false);
+  }
+}
 
+async function runFileAnalysis(file) {
+  hideError();
+  showLoading(true, "Analyzing uploaded Excel...");
   const formData = new FormData();
   formData.append("file", file);
 
   try {
-    const res = await fetch(API_URL, {
+    const res = await fetch(SUPPLIERS_UPLOAD_URL, {
       method: "POST",
       body: formData,
     });
@@ -44,16 +65,28 @@ analyzeBtn.addEventListener("click", async () => {
     }
 
     const data = await res.json();
-    renderTable(data.suppliers);
-    renderChart(data.suppliers);
+    const suppliers = data.suppliers || [];
+    renderTable(suppliers);
+    renderChart(suppliers);
     resultsSection.hidden = false;
   } catch (err) {
     showError(err.message);
   } finally {
-    analyzeBtn.disabled = false;
-    analyzeBtn.textContent = "Analyze";
+    showLoading(false);
+    if (fileInput) {
+      fileInput.value = "";
+    }
   }
-});
+}
+
+function showLoading(isLoading, message) {
+  if (!loadingEl) return;
+  if (typeof message === "string") {
+    const span = loadingEl.querySelector("span");
+    if (span) span.textContent = message;
+  }
+  loadingEl.hidden = !isLoading;
+}
 
 function hideError() {
   errorEl.hidden = true;
