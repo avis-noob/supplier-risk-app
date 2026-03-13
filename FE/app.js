@@ -1,5 +1,5 @@
-const SUPPLIERS_API_URL = "http://localhost:8000/api/suppliers";
-const SUPPLIERS_UPLOAD_URL = "http://localhost:8000/api/suppliers/upload";
+const SUPPLIERS_API_URL = "https://supplier-risk-app.onrender.com/api/suppliers";
+const SUPPLIERS_UPLOAD_URL = "https://supplier-risk-app.onrender.com/api/suppliers/upload";
 
 const fileInput = document.getElementById("file-input");
 const updateBtn = document.getElementById("update-btn");

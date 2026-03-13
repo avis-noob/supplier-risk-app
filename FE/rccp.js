@@ -1,5 +1,5 @@
-const RCCP_API_URL = "http://localhost:8000/api/rccp";
-const RCCP_UPLOAD_API_URL = "http://localhost:8000/api/rccp/upload";
+const RCCP_API_URL = "https://supplier-risk-app.onrender.com/api/rccp";
+const RCCP_UPLOAD_API_URL = "https://supplier-risk-app.onrender.com/api/rccp/upload";
 
 const fileInput = document.getElementById("rccp-file-input");
 const updateBtn = document.getElementById("rccp-update-btn");
