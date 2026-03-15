@@ -3,76 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Supply Chain Intelligence Platform</title>
+  <title>OSS — One Stop Supply Chain Solution</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="logo">SCi Platform</div>
-      <div class="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="#tools">Tools</a>
-        <a href="#about">About</a>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">OSS</div>
+      <div class="logo-text">
+        <span class="logo-name">OSS Platform</span>
+        <span class="logo-tagline">One Stop Supply Chain</span>
       </div>
-    </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" class="nav-cta">Request Demo</a></li>
+    </ul>
   </nav>
 
-  <main class="container">
-    <header class="hero">
-      <h1>Supply Chain Intelligence Platform</h1>
-      <p class="subtitle">AI-Powered Tools for Operations Teams</p>
-    </header>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered Operations Intelligence
+    </div>
+    <h1>One Platform for Every<br><span>Supply Chain Decision</span></h1>
+    <p>OSS gives operations, procurement, and supply chain teams the analytical tools they need — without data science expertise or expensive consultants.</p>
 
-    <section id="tools" class="tool-grid">
-      <div class="tool-tile tile-blue">
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Live Tools</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Tools Planned</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">0</span>
+        <span class="stat-label">Setup Required</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Decisions Supported</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- TOOLS -->
+  <section class="tools-section" id="tools">
+    <div class="tools-header">
+      <div class="tools-header-left">
+        <div class="section-label">Platform Tools</div>
+        <h2>Everything your ops team needs</h2>
+        <p>From supplier risk to capacity planning — all in one place.</p>
+      </div>
+      <div class="tools-count"><span>2</span> of 6 tools live</div>
+    </div>
+
+    <div class="tools-grid">
+
+      <!-- FEATURED: Supplier Risk -->
+      <a href="supplier.html" class="tool-card featured active">
         <div>
-          <div class="tool-title">Supplier Risk Analyzer</div>
-          <div class="tool-desc">Rank suppliers by delivery, quality, and lead-time risk from an Excel upload.</div>
+          <div class="card-top">
+            <div class="card-icon icon-blue">🏭</div>
+            <span class="card-badge badge-live">● Live</span>
+          </div>
+          <div class="card-title">Supplier Risk Analyzer</div>
+          <div class="card-desc">Rank your suppliers by risk using On-Time Delivery, Defect Rate, and Lead Time data. Instantly identify which vendors need attention before they become a problem.</div>
+          <div class="card-meta">
+            <div class="meta-item"><span class="meta-dot"></span>Red / Amber / Green scoring</div>
+            <div class="meta-item"><span class="meta-dot"></span>Live from database</div>
+            <div class="meta-item"><span class="meta-dot"></span>Visual bar chart</div>
+          </div>
+          <div class="card-footer">
+            <div class="card-kpis">
+              <span class="kpi-chip">OTD %</span>
+              <span class="kpi-chip">Defect Rate</span>
+              <span class="kpi-chip">Lead Time</span>
+              <span class="kpi-chip">Risk Score</span>
+            </div>
+            <span class="open-btn">Open Tool <span class="arrow">→</span></span>
+          </div>
         </div>
-        <a class="primary-btn" href="supplier.html">Open Tool</a>
-      </div>
-
-      <div class="tool-tile tile-green">
-        <div>
-          <div class="tool-title">RCCP Analyzer</div>
-          <div class="tool-desc">Detect capacity bottlenecks using rough-cut utilization across resources and periods.</div>
+        <div class="featured-right">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Supplier</th>
+                <th>OTD%</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Precision Supplies</td>
+                <td>65%</td>
+                <td><span class="risk-dot r"></span>High</td>
+              </tr>
+              <tr>
+                <td>Global Parts Inc</td>
+                <td>78%</td>
+                <td><span class="risk-dot a"></span>Medium</td>
+              </tr>
+              <tr>
+                <td>Acme Corp</td>
+                <td>92%</td>
+                <td><span class="risk-dot g"></span>Low</td>
+              </tr>
+              <tr>
+                <td>QuickShip Logistics</td>
+                <td>88%</td>
+                <td><span class="risk-dot g"></span>Low</td>
+              </tr>
+              <tr>
+                <td>Reliable Components</td>
+                <td>95%</td>
+                <td><span class="risk-dot g"></span>Low</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <a class="primary-btn" href="rccp.html">Open Tool</a>
+      </a>
+
+      <!-- RCCP -->
+      <a href="rccp.html" class="tool-card active-green">
+        <div class="card-top">
+          <div class="card-icon icon-teal">⚙️</div>
+          <span class="card-badge badge-live">● Live</span>
+        </div>
+        <div class="card-title">RCCP Analyzer</div>
+        <div class="card-desc">Detect capacity bottlenecks before they hit production. See utilization across all resources and periods at a glance.</div>
+        <div class="card-meta">
+          <div class="meta-item"><span class="meta-dot teal"></span>Resource utilization %</div>
+          <div class="meta-item"><span class="meta-dot teal"></span>Over-capacity flags</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-kpis">
+            <span class="kpi-chip">Utilization</span>
+            <span class="kpi-chip">Capacity</span>
+            <span class="kpi-chip">Bottleneck</span>
+          </div>
+          <span class="open-btn teal-btn">Open Tool <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <!-- Inventory Optimizer — Coming Soon -->
+      <div class="tool-card coming">
+        <div class="card-top">
+          <div class="card-icon icon-gold">📦</div>
+          <span class="card-badge badge-soon">Coming Soon</span>
+        </div>
+        <div class="card-title">Inventory Optimizer</div>
+        <div class="card-desc">Calculate optimal reorder points and safety stock levels from your sales history. Stop tying up cash in excess inventory.</div>
+        <div class="card-meta">
+          <div class="meta-item"><span class="meta-dot gold"></span>Demand forecasting</div>
+          <div class="meta-item"><span class="meta-dot gold"></span>Reorder recommendations</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-kpis">
+            <span class="kpi-chip">Reorder Point</span>
+            <span class="kpi-chip">Safety Stock</span>
+            <span class="kpi-chip">Excess Flag</span>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-tile tile-soon">
-        <div class="soon-badge">Coming Soon</div>
-        <div class="tool-title">Inventory Optimizer</div>
-        <div class="tool-desc">Service level vs. cost optimization across SKUs and networks.</div>
+      <!-- KPI Command Center — Coming Soon -->
+      <div class="tool-card coming">
+        <div class="card-top">
+          <div class="card-icon icon-green">📊</div>
+          <span class="card-badge badge-soon">Coming Soon</span>
+        </div>
+        <div class="card-title">KPI Command Center</div>
+        <div class="card-desc">Live executive dashboard with all critical supply chain KPIs in one view. Built for COOs and ops heads who need answers in seconds.</div>
+        <div class="card-meta">
+          <div class="meta-item"><span class="meta-dot"></span>Live data refresh</div>
+          <div class="meta-item"><span class="meta-dot"></span>Anomaly detection</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-kpis">
+            <span class="kpi-chip">OTD</span>
+            <span class="kpi-chip">Fill Rate</span>
+            <span class="kpi-chip">Inv. Turns</span>
+            <span class="kpi-chip">Cost/Order</span>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-tile tile-soon">
-        <div class="soon-badge">Coming Soon</div>
-        <div class="tool-title">KPI Command Center</div>
-        <div class="tool-desc">Executive dashboards with drill-downs and anomaly detection.</div>
+      <!-- RFQ Analyzer — Coming Soon -->
+      <div class="tool-card coming">
+        <div class="card-top">
+          <div class="card-icon icon-purple">📋</div>
+          <span class="card-badge badge-soon">Coming Soon</span>
+        </div>
+        <div class="card-title">RFQ Analyzer</div>
+        <div class="card-desc">Upload vendor quotes and let AI extract, compare, and rank them side by side. Cut RFQ review time from hours to minutes.</div>
+        <div class="card-meta">
+          <div class="meta-item"><span class="meta-dot"></span>AI document reading</div>
+          <div class="meta-item"><span class="meta-dot"></span>Side-by-side comparison</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-kpis">
+            <span class="kpi-chip">Price</span>
+            <span class="kpi-chip">Lead Time</span>
+            <span class="kpi-chip">Terms</span>
+            <span class="kpi-chip">Red Flags</span>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-tile tile-soon">
-        <div class="soon-badge">Coming Soon</div>
-        <div class="tool-title">RFQ Analyzer</div>
-        <div class="tool-desc">Compare quotes, total landed cost, and supplier performance trade-offs.</div>
+      <!-- Deck Generator — Coming Soon -->
+      <div class="tool-card coming">
+        <div class="card-top">
+          <div class="card-icon icon-red">🎯</div>
+          <span class="card-badge badge-soon">Coming Soon</span>
+        </div>
+        <div class="card-title">Deck Generator</div>
+        <div class="card-desc">Turn your analysis outputs into client-ready PowerPoint presentations automatically. Structured, professional, and on-brand in minutes.</div>
+        <div class="card-meta">
+          <div class="meta-item"><span class="meta-dot"></span>AI-written narratives</div>
+          <div class="meta-item"><span class="meta-dot"></span>Auto chart embedding</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-kpis">
+            <span class="kpi-chip">PPTX Export</span>
+            <span class="kpi-chip">Charts</span>
+            <span class="kpi-chip">Narrative</span>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-tile tile-soon">
-        <div class="soon-badge">Coming Soon</div>
-        <div class="tool-title">Deck Generator</div>
-        <div class="tool-desc">Client-ready slides from analysis outputs with clean storytelling.</div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="about" class="about">
-      <h2>About</h2>
-      <p>
-        SCi Platform is a modular toolkit for operations teams—fast, auditable, and designed to plug into
-        day-to-day workflows.
-      </p>
-    </section>
-  </main>
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-label">About OSS</div>
+        <h2>Built by a consultant.<br>Designed for operators.</h2>
+        <p>Most supply chain teams are drowning in spreadsheets. Decisions get delayed. Problems get missed. And expensive consultants charge ₹10L+ just to tell you what your own data already shows.</p>
+        <p><strong>OSS is different.</strong> It's a platform of AI-powered tools built by someone with real supply chain consulting experience — designed to give your operations team instant, actionable intelligence without any technical expertise required.</p>
+        <p>Every tool is built around a specific, high-cost problem that operations teams face weekly. No bloat. No generic dashboards. Just <strong>focused tools that drive decisions.</strong></p>
+
+        <ul class="value-list">
+          <li>
+            <div class="value-icon">⚡</div>
+            <span>Upload your data and get insights in under 60 seconds — no setup, no training required</span>
+          </li>
+          <li>
+            <div class="value-icon">🔒</div>
+            <span>Your data stays private — connected to your own database, not shared with anyone</span>
+          </li>
+          <li>
+            <div class="value-icon">📈</div>
+            <span>Each tool is designed around a proven consulting framework used at top operations firms</span>
+          </li>
+          <li>
+            <div class="value-icon">🛠</div>
+            <span>Built on live data — not static Excel snapshots. Decisions based on what's happening now</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="about-right">
+        <div class="section-label who-section-label">Who This Is For</div>
+
+        <div class="who-card">
+          <div class="who-card-top">
+            <span class="who-emoji">🏭</span>
+            <span class="who-title">Operations Heads & COOs</span>
+          </div>
+          <div class="who-desc">You need live visibility into supply chain performance without waiting for weekly Excel reports from your team. OSS gives you a real-time command center.</div>
+        </div>
+
+        <div class="who-card">
+          <div class="who-card-top">
+            <span class="who-emoji">🤝</span>
+            <span class="who-title">Procurement Managers</span>
+          </div>
+          <div class="who-desc">Managing 20+ suppliers manually in spreadsheets is risky. OSS surfaces which suppliers are becoming a problem before they cause a disruption.</div>
+        </div>
+
+        <div class="who-card">
+          <div class="who-card-top">
+            <span class="who-emoji">📦</span>
+            <span class="who-title">Supply Chain Teams at SMEs</span>
+          </div>
+          <div class="who-desc">You don't have a data science team or a ₹50L ERP. OSS gives you enterprise-grade analytical tools at a fraction of the cost.</div>
+        </div>
+
+        <div class="who-card">
+          <div class="who-card-top">
+            <span class="who-emoji">🏢</span>
+            <span class="who-title">D2C Brands Scaling Operations</span>
+          </div>
+          <div class="who-desc">Growing fast means supply chain complexity grows too. OSS helps you stay ahead of inventory, capacity, and supplier issues as you scale.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-left">
+      <strong>OSS Platform</strong> — One Stop Supply Chain Solution<br>
+      <span class="footer-subtext">Built by Praneeth Velagapudi · Supply Chain + AI Consulting</span>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:your@email.com">Contact</a>
+      <a href="https://linkedin.com/in/yourprofile">LinkedIn</a>
+      <a href="https://github.com/avis-noob">GitHub</a>
+      <a href="#tools">Tools</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
